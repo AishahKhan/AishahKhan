@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Integration Guide | Aishah Khan</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="deepzone">
+
+    <!-- Undersea particles -->
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <header class="project-header">
+        <h1>🪸 User Integration Guide</h1>
+        <p>A technical documentation project designed to guide developers and end-users through setting up subdomains
+            and API integrations.</p>
+        <a href="index.html" class="back-button">
+    ← Back to Portfolio
+</a>
+    </header>
+
+    <main class="project-content">
+        <section class="project-section">
+            <h2>Overview</h2>
+            <p>
+                This project was created to simplify the setup process for marketing teams using Buyapowa’s referral
+                platform.
+                It explains how to configure subdomains, upload customers as referrers, and connect systems using API
+                endpoints.
+            </p>
+        </section>
+
+        <section class="project-section screenshots">
+            <h2>Screenshot</h2>
+            <div class="screenshot-wide">
+                <img src="images\userintguide2.jpg" alt="User Integration Guide Screenshot">
+                <p class="caption">Interface view showing configuration steps and documentation layout.</p>
+            </div>
+        </section>
+
+
+        <!-- Goals & Role -->
+        <section class="project-section slab">
+            <h2>🎯 Goals & My Role</h2>
+            <ul class="nice-list">
+                <li><strong>Goal:</strong> Create a clear, step-by-step guide for setting up domains and integrating
+                    with APIs.</li>
+                <li><strong>Audience:</strong> Non-technical coordinators + developers.</li>
+                <li><strong>My role:</strong> Documentation writer, UI prototype, and front-end implementation.</li>
+                <li><strong>Outcome:</strong> Reduced setup questions by providing a single, visual source of truth.
+                </li>
+            </ul>
+        </section>
+
+        <!-- What I built with Vue -->
+        <section class="project-section slab">
+            <h2>🟩 Applying Vue.js</h2>
+            <p>I built a small Vue-powered interface to make the handbook interactive and less error-prone.</p>
+            <ul class="nice-list">
+                <li><strong>Reactive inputs:</strong> Client name, market domain, CNAME records → live preview cards.
+                </li>
+                <li><strong>Computed helpers:</strong> Generate subdomain examples and validate basic patterns.</li>
+                <li><strong>Conditional tips:</strong> Show/hide warnings when fields are missing or invalid.</li>
+                <li><strong>Copy to clipboard:</strong> One-click copy for DNS values & API payload snippets.</li>
+            </ul>
+
+
+            </div>
+        </section>
+
+        <!-- Key Features -->
+        <section class="project-section slab">
+            <h2>🔎 Key Features</h2>
+            <div class="pill-row">
+                <span class="pill">Live DNS preview</span>
+                <span class="pill">Inline validation</span>
+                <span class="pill">Copy to clipboard</span>
+                <span class="pill">Expandable “why this?” tips</span>
+                <span class="pill">API payload examples</span>
+            </div>
+        </section>
+
+        <section class="project-section slab">
+            <h2>🧪 Challenges & Solutions</h2>
+            <ul class="nice-list">
+                <li><strong>Non-technical users:</strong> Rewrote steps as short actions + added screenshots & labels.
+                </li>
+                <li><strong>Frequent typos in DNS:</strong> Added Vue validation + generated examples based on inputs.
+                </li>
+                <li><strong>Context switching:</strong> Grouped tasks by “Market domain / Hosted site / Sharing links”.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Results & Learnings -->
+        <section class="project-section slab">
+            <h2>🌊 Results & Learnings</h2>
+            <ul class="nice-list">
+                <li>Live DNS preview</li>
+                <li>Inline validation</li>
+                <li>Copy to clipboard</li>
+                <li>Expandable “why this?” tips</li>
+                <li>API payload examples</li>
+            </ul>
+        </section>
+
+
+        <section class="project-section">
+            <h2>⚙️ Tech & Tools</h2>
+            <ul>
+                <li>HTML, CSS</li>
+                <li>JavaScript (frontend form handling)</li>
+                <li>Technical writing & layout design</li>
+            </ul>
+        </section>
+
+        <section class="project-section">
+            <h2>What I Learned</h2>
+            <p>
+                I developed a stronger understanding of documentation design and learned how to create clear,
+                developer-friendly guides.
+                This project also improved my attention to layout consistency, accessibility, and technical precision.
+            </p>
+        </section>
+
+        <section class="project-section closing">
+            <p>
+                This project blended technical documentation with front-end problem-solving —
+                reminding me how code and communication work best hand in hand. I’m excited to
+                keep exploring Vue.js and similar frameworks in real-world environments.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Made with 💙 by Aishah Khan</p>
+    </footer>
+
+    <script>
+        (function () {
+            const canvas = document.getElementById('particles');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let w, h, dpr, particles = [], rafId = null;
+            const MOBILE = window.matchMedia('(max-width: 768px)').matches;
+
+            // theme color (aqua glow)
+            const COLOR = 'rgba(180, 245, 255, 0.8)';   // dot
+            const TRAIL = 0.04;                          // motion trail strength (0..1)
+
+            function resize() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = canvas.clientWidth = window.innerWidth;
+                h = canvas.clientHeight = window.innerHeight;
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                initParticles();  // re-seed to fit new size
+            }
+
+            function rand(min, max) { return Math.random() * (max - min) + min; }
+
+            function initParticles() {
+                const count = MOBILE ? 35 : 70;   // density
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: rand(0, w),
+                        y: rand(0, h),
+                        r: rand(0.6, 1.8),                // radius
+                        a: rand(0, Math.PI * 2),          // angle
+                        s: rand(0.05, 0.25),              // speed
+                        drift: rand(0.001, 0.006) * (Math.random() < 0.5 ? -1 : 1),
+                        twinkle: rand(0.5, 1)             // base opacity variation
+                    });
+                }
+            }
+
+            function step() {
+                // soft fade for trails
+                ctx.fillStyle = `rgba(0, 0, 0, ${TRAIL})`;
+                ctx.fillRect(0, 0, w, h);
+
+                particles.forEach(p => {
+                    p.a += p.drift;
+                    p.x += Math.cos(p.a) * p.s;
+                    p.y += Math.sin(p.a) * p.s * 0.6; // slightly slower vertical
+
+                    // wrap around edges
+                    if (p.x < -5) p.x = w + 5;
+                    if (p.x > w + 5) p.x = -5;
+                    if (p.y < -5) p.y = h + 5;
+                    if (p.y > h + 5) p.y = -5;
+
+                    // twinkle
+                    const alpha = 0.3 + 0.7 * Math.abs(Math.sin(p.a)) * p.twinkle;
+
+                    ctx.beginPath();
+                    ctx.fillStyle = COLOR.replace('0.8', alpha.toFixed(2));
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // tiny glow
+                    ctx.beginPath();
+                    ctx.fillStyle = COLOR.replace('0.8', (alpha * 0.25).toFixed(2));
+                    ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                rafId = requestAnimationFrame(step);
+            }
+
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+            function start() {
+                if (reduced.matches) { ctx.clearRect(0, 0, w, h); return; }
+                cancelAnimationFrame(rafId);
+                ctx.fillStyle = 'rgba(0,0,0,1)';
+                ctx.fillRect(0, 0, w, h);
+                step();
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            start();
+        })();
+    </script>
+
+</body>
+
+</html>
